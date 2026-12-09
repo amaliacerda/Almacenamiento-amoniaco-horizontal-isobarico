@@ -370,7 +370,7 @@ GPL-3.0, ver [LICENSE](LICENSE). Código base: CryoEvap, https://github.com/feli
 
 Detalle del material generado con IA: [ia/README.md](ia/README.md)
 
-**a) Prompts o conversaciones usados para lo que no es código (texto, figuras, esquema):** carpeta [ia/](ia/) (agentes, reporte de un agente y registro de decisiones) y conversaciones del proyecto de Claude [].
+**a) Prompts o conversaciones usados para lo que no es código (texto, figuras, esquema):** carpeta [ia/](ia/) (agentes, reporte de un agente y registro de decisiones) y conversaciones del proyecto de Claude.
 
 **b) Cómo usé la información entregada por la IA:** 
 
