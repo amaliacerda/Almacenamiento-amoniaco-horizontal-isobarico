@@ -1,4 +1,3 @@
-"# LF; fraccion pared mojada horizontal (planas) y vertical (manto+fondo, total con techo); area interfase [m2]"
 LF,h_horiz_m,frac_mojada_horiz,frac_mojada_vert,A_interfase_horiz_m2,A_interfase_vert_m2
 0.005,0.048073721,0.083547373,0.051864441,7.3794935,4.2638481
 0.01,0.076502063,0.10596111,0.056391063,9.250965,4.2638481

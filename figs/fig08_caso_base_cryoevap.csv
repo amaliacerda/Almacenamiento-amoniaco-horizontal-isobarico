@@ -1,4 +1,3 @@
-# Caso base LN2_small: CryoEvap original (main 859e9ba) vs codigo nuevo en modo vertical; BOG en g/h
 t_h,BOG_original_g_h,BOG_nuevo_g_h,Tv_avg_original_K,Tv_avg_nuevo_K,dif_BOG_pct,dif_Tv_avg_pct
 0,13.765007,14.675973,77.243501,77.243501,6.6179792,3.6794952e-14
 0.016666667,14.602927,14.623786,77.291338,77.291433,0.14284489,0.00012343925

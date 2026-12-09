@@ -1,4 +1,3 @@
-"# BOR [%/dia] y BOG [kg/h] a 24 h; H horizontal, V vertical techo adiabatico"
 LF,BOR24_Ammonia_H,BOR24_Ammonia_V,BOR24_Nitrogen_H,BOR24_Nitrogen_V,BOG24_kgh_Ammonia_H,BOG24_kgh_Ammonia_V,BOG24_kgh_Nitrogen_H,BOG24_kgh_Nitrogen_V
 0.1,1.6998492,1.5331513,74.009518,67.513258,2.2539604,2.0358725,67.657779,64.122155
 0.2,0.86103828,0.78807,27.11452,25.353216,2.3030282,2.1092504,67.967283,64.447027

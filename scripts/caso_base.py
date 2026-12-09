@@ -75,11 +75,13 @@ def comparar_nh3(LFs=(0.3, 0.5, 0.8), t_h=24, n_caras=41):
         dif = 100 * (out["nuevo"] - out["original"]) / out["original"]
         filas.append((LF, out["original"], out["nuevo"], dif))
         print("NH3 vertical LF = %.1f: BOG CryoEvap %.5f kg/h, nuevo %.5f kg/h, dif %.3f %%" % (LF, *filas[-1][1:]))
+    from descripciones import registrar
+    registrar(os.path.join(RAIZ, "figs"), "tabla_caso_base_nh3.csv",
+              "NH3, estanque vertical del caso base (d = %.2f m, V = %.1f m3, U = %.1f W/m2/K, T_air = %.2f K, "
+              "eta_w = %.2f, techo adiabatico), BOG a %d h, malla de %d caras" % (b.D, b.V_TOT, b.U_NH3, b.T_AIR,
+                                                                                     b.ETA_W, t_h, n_caras))
     with open(os.path.join(RAIZ, "figs", "tabla_caso_base_nh3.csv"), "w", newline="") as f:
         w = csv.writer(f)
-        w.writerow(["# NH3, estanque vertical del caso base (d = %.2f m, V = %.1f m3, U = %.1f W/m2/K, T_air = %.2f K, "
-                    "eta_w = %.2f, techo adiabatico), BOG a %d h, malla de %d caras" % (b.D, b.V_TOT, b.U_NH3, b.T_AIR,
-                                                                                     b.ETA_W, t_h, n_caras)])
         w.writerow(["LF", "BOG_CryoEvap_kg_h", "BOG_nuevo_kg_h", "dif_pct"])
         for fi in filas:
             w.writerow(["%.6g" % v for v in fi])

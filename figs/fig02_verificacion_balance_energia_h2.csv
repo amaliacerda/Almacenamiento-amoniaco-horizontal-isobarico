@@ -1,4 +1,3 @@
-"# caso 2 hidrogeno: modelo (cada 600 s) y puntos digitalizados Wang y Merida (hojas 12e, 12d, 12b, 12a)"
 t_modelo_h,BOG_modelo_kgh,perdida_liquido_modelo_kgh,LF_modelo_pct,Tv_avg_modelo_K,T_techo_modelo_K,t_BOG_wang_h,BOG_wang_kgh,BOG_modelo_en_t_wang_kgh,t_dML_wang_h,perdida_wang_kgh,t_LF_wang_h,LF_wang_pct,t_Tv_wang_h,Tv_wang_K
 0,0.065003061,0.063306697,30,20.368068,20.368068,0.15144574,0.18249212,0.064895651,0,0.063354037,7.1054274e-15,30.01548,0.16722408,20.433024
 0.16666667,0.064884856,0.063332245,29.996954,20.369681,20.387863,0.31297647,0.17713665,0.064831504,0.83333333,0.067598344,3.9800995,29.916532,0.16722408,20.595018
