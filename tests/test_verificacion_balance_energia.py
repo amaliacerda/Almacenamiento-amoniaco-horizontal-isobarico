@@ -1,4 +1,4 @@
-"""test_wang_merida: caso 2 (hidrógeno, horizontal) frente a Wang y Mérida (2024).
+"""Verificación por balance de energía: caso 2 (hidrógeno, horizontal) frente a Wang y Mérida (2024).
 
 Referencia: Wang, Z. y Mérida, W. (2024). Thermal performance of cylindrical and spherical
 liquid hydrogen tanks. Int. J. Hydrogen Energy 53, 667-683. doi:10.1016/j.ijhydene.2023.11.287
@@ -18,7 +18,7 @@ criterio de aceptación. Se valida entonces:
   (3) se documenta, como test, la inconsistencia de la referencia: si los datos de Wang o el
       h_LV cambiaran, este test avisa.
 La diferencia del modelo con la curva digitalizada (~26 %) se reporta en fig02 y en
-figs/fig02_validacion_caso2_h2.csv; no se ajustó ningún parámetro.
+figs/fig02_verificacion_balance_energia_h2.csv; no se ajustó ningún parámetro.
 """
 import numpy as np
 import openpyxl
