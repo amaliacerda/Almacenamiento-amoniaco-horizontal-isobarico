@@ -148,11 +148,11 @@ La fracción $\eta_w$ tiene un efecto importante. Con $\eta_w$ = 0, el BOR cae u
 
 ### 4.1 Conclusiones
 
-Se adaptó el código CryoEvap a un estanque cilíndrico horizontal. Para eso se incorporaron el área de capa $A(z)$ y la pared por unidad de altura $P(z)$ variables con la altura, una malla móvil y una formulación en volúmenes finitos. El código se verificó con un error de conservación menor que $10^{-5}$ % y con diferencias de hasta 0,16 % respecto a CryoEvap en modo vertical. Con el mismo volumen, el estanque horizontal tiene un BOR entre 4,1 y 10,9 % mayor que el vertical. Esa diferencia se debe a que entra más calor al estanque horizontal, no a un cambio en la forma en que se evapora el líquido. En ambas orientaciones el BOR baja al aumentar el llenado, y la diferencia entre horizontal y vertical es mayor a bajo llenado. Las variables que más afectan el BOR son $U$ y $T_{air}$, mientras que $\eta_w$ es importante sobre todo a bajo llenado.
+Se adaptó el código CryoEvap a un estanque cilíndrico horizontal. Para eso se incorporaron el área de capa $A(z)$ y la pared por unidad de altura $P(z)$ variables con la altura, una malla móvil y una formulación en volúmenes finitos. El código se verificó con un error de conservación menor que $10^{-5}$  y con diferencias de hasta 0,16 % respecto a CryoEvap en modo vertical. Con el mismo volumen, el estanque horizontal tiene un BOR entre 4,1 y 10,9 % mayor que el vertical. Esa diferencia se debe a que entra más calor al estanque horizontal, no a un cambio en la forma en que se evapora el líquido. En ambas orientaciones el BOR baja al aumentar el llenado, y la diferencia entre horizontal y vertical es mayor a bajo llenado. Las variables que más afectan el BOR son $U$ y $T_{air}$, mientras que $\eta_w$ es importante sobre todo a bajo llenado.
 
 ### 4.2 Recomendaciones
 
-Para estimar las pérdidas por evaporación en camiones o vagones cisterna, se recomienda usar el modelo horizontal, porque el vertical las subestima hasta en un 11 % aproximadamente. Como el BOR es proporcional a $U$, la medida más efectiva es mejorar la aislación. También conviene evitar los viajes con bajo llenado. Por último, en rutas del norte del país hay que considerar una pérdida mayor, ya que con una temperatura ambiente de 30 °C el BOR aumenta cerca de un 20 %.
+Para estimar las pérdidas por evaporación en camiones o vagones cisterna, se recomienda usar el modelo horizontal, porque el horizontal pierde hasta 11 % más aproximadamente. Como el BOR es proporcional a $U$, la medida más efectiva es mejorar la aislación. También conviene evitar los viajes con bajo llenado. Por último, en rutas del norte del país hay que considerar una pérdida mayor, ya que con una temperatura ambiente de 30 °C el BOR aumenta cerca de un 20 %.
 
 ### 4.3 Limitaciones
 
@@ -348,7 +348,7 @@ GPL-3.0, ver [LICENSE](LICENSE). Código base: CryoEvap, https://github.com/feli
 
 
 
-**Nombre:** [tu texto] · **Proyecto:** P12 · **Fecha:** 09-12-2026
+**Nombre:** · **Proyecto:** P12 · **Fecha:** 09-12-2026
 
 - [ ] No usé IA en este proyecto.
 - [x] Usé IA para escribir, depurar o modificar el código.
@@ -364,7 +364,7 @@ GPL-3.0, ver [LICENSE](LICENSE). Código base: CryoEvap, https://github.com/feli
 | Claude Opus 5.5 | Generar las figuras y el esquema físico (scripts de matplotlib) | `scripts/barrido.py`, `scripts/caso_base.py`, `scripts/esquema.py`, `figs/` | Revisión de ejes, unidades y valores contra los CSV |
 | Claude Opus 5.5 | Plantillas de README.md y modelo.md ( ecuaciones y enlaces) y revisión contra la rúbrica | README.md, modelo.md | Revisión contra la rúbrica |
 | Claude Opus 5.5 | Corrección de contenido en mi texto|  modelo.md | Comparación con los CSV y con el código |
-| Claude Opus 5.5 | Explicación didáctica del modelo (`modelo_explicado.md`), que usé como base para redactar modelo.md | modelo.md | Contraste con el código y `docs/ecuaciones.md` |
+| Claude Opus 5.5 | Explicación didáctica del modelo, que usé como base para redactar modelo.md | modelo.md | Contraste con el código y `docs/ecuaciones.md` |
 | Claude Opus 5.5 | Orrtografía, inserción de figuras y tablas| README, modelo.md | Revisión de cada cambio |
 
 
