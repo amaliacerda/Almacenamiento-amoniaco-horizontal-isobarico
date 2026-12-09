@@ -29,7 +29,7 @@ Lo distinto con respecto al estanque vertical es la geometría. En un cilindro h
 
 **Presión uniforme en el vapor.** La velocidad del vapor es muy baja, entre $10^{-6}$ y $10^{-4}$ m/s. Por eso las pérdidas por fricción y el peso de la columna de vapor no cambian la presión de forma apreciable. No se resuelve la ecuación de momentum, la velocidad se obtiene del balance de masa (Huerta et al., 2025).
 
-**Fracción $\eta_w = 0{,}97$.** Del calor que entra por la pared seca, un 97 % se transfiere a la interfase. Es el valor del modelo de Huerta et al. (2025, sección 2.1.1), ajustado con datos experimentales.
+**Fracción $\eta_w = 0{,}97$.** Del calor que entra por la pared seca, un 97 % se transfiere a la interfase. Es el valor del modelo de Huerta et al. (2025, sección 2.1.1).
 
 **Tapas planas y pared delgada ($d_o = d_i$).** Con tapas planas, el volumen calculado coincide con el de la ficha técnica. Además, el espesor de la pared es pequeño frente al diámetro, así que se usa un mismo diámetro para el área interior y la exterior.
 
