@@ -1,5 +1,8 @@
 # Ecuaciones del modelo: estanque cilíndrico horizontal isobárico
 
+> **Texto generado con IA** (Claude Opus 5.5, en Claude Code), como documentación técnica del
+> código; declarado en `ia/README.md`. No es parte del texto del informe (README.md y modelo.md).
+
 Referencia de las ecuaciones que resuelve el código (`src/horizontal/`). Unidades SI.
 Actualizado el 2026-12-09 para coincidir con la implementación (forma conservativa
 con flujo de masa G(z), propiedades locales por celda); aprobado por Amalia.

@@ -1,20 +1,24 @@
 # CLAUDE.md
 
+> Archivo histórico (generado con IA). Se usó en la raíz del repositorio hasta el
+> 2026-12-09; ahora está archivado en `ia/` y las rutas de abajo apuntan a su
+> ubicación actual dentro del repositorio.
+
 Claude Code carga este archivo al abrir el repositorio. La sesión principal
 actúa como el orquestador del proyecto.
 
-@AGENTS.md
+@ia/AGENTS.md
 @docs/ecuaciones.md
 
 ## Rol de la sesión principal
-Sigue las instrucciones de `orquestador.md` (copiado en `.claude/orquestador.md`).
-Los subagentes están en `.claude/agents/`: modelador, tester-fisico, graficador
+Sigue las instrucciones de `orquestador.md` (archivado en `ia/agentes/orquestador.md`).
+Los subagentes están en `ia/agentes/agents/`: modelador, tester-fisico, graficador
 y revisor-numerico. Delega en ellos con la herramienta de agentes; no hagas su trabajo.
 
-## Instalación de los agentes en el repositorio
-1. Copiar `AGENTS.md`, `CLAUDE.md` y `docs/ecuaciones.md` a la raíz del repositorio
-   amaliacerda/Almacenamiento-amoniaco-horizontal-isobarico.
-2. Copiar `modelador.md`, `tester_fisico.md`, `graficador.md` y
-   `revisor_numerico.md` a `.claude/agents/`.
-3. Copiar `orquestador.md` a `.claude/orquestador.md` (no va en `.claude/agents/`
-   porque es la sesión principal, no un subagente).
+## Ubicación de los agentes en el repositorio
+- `ia/AGENTS.md`: parámetros, reglas y registro de decisiones.
+- `ia/agentes/agents/`: `modelador.md`, `tester_fisico.md`, `graficador.md` y `revisor_numerico.md`.
+- `ia/agentes/orquestador.md`: la sesión principal (no es un subagente).
+- `docs/ecuaciones.md`: referencia de ecuaciones.
+Para volver a usarlos con Claude Code habría que copiar `CLAUDE.md` y `AGENTS.md` a la raíz,
+y `ia/agentes/` a `.claude/` (con `agents/` dentro).

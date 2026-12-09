@@ -1,11 +1,12 @@
-# Dependencias del proyecto (Python >= 3.9). Instalar con:
+# Versiones exactas con las que se corrieron los resultados y los tests (Python 3.13.18,
+# 2026-12-09). Instalar con:
 #   pip install -r requirements.txt
 #   pip install --no-deps -e .
-numpy>=1.24
-scipy>=1.11.3
-matplotlib>=3.8
-CoolProp>=6.4.1
-openpyxl>=3.1
-pytest>=7
+numpy==2.5.5
+scipy==1.18.1
+matplotlib==3.11.2
+CoolProp==8.1.0
+openpyxl==3.1.5
+pytest==9.2.0
 # Código base sin modificar: CryoEvap, rama main, commit 859e9ba (no está en PyPI)
-cryoevap @ git+https://github.com/felipehuerta17/CryoEvap.git@859e9ba
+cryoevap @ git+https://github.com/felipehuerta17/CryoEvap.git@859e9ba2365df3071bd50ce761ac03b69c51fc3a

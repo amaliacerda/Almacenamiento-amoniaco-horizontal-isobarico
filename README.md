@@ -4,8 +4,9 @@
 
 ### Instalación
 
-Requiere Python ≥ 3.9 y git. Las dependencias están en `requirements.txt` (pip) y en
-`environment.yml` (conda). CryoEvap se instala **sin modificar** desde su repositorio
+Requiere git y Python (los resultados y los tests se generaron con Python 3.13.18).
+`requirements.txt` (pip) fija las versiones exactas usadas; `environment.yml` (conda) da
+versiones mínimas. CryoEvap se instala **sin modificar** desde su repositorio
 (rama `main`, commit `859e9ba`), porque no está en PyPI.
 
 ```bash
