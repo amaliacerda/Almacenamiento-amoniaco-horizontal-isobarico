@@ -1,0 +1,19 @@
+# Entorno conda equivalente a requirements.txt:
+#   conda env create -f environment.yml
+#   conda activate cryosoft-horizontal
+#   pip install --no-deps -e .
+name: cryosoft-horizontal
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - numpy>=1.24
+  - scipy>=1.11.3
+  - matplotlib>=3.8
+  - coolprop>=6.4.1
+  - openpyxl>=3.1
+  - pytest>=7
+  - pip
+  - git
+  - pip:
+      - cryoevap @ git+https://github.com/felipehuerta17/CryoEvap.git@859e9ba
