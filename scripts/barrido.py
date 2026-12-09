@@ -7,7 +7,7 @@ Uso (desde la raíz del repositorio):
 Solo usa la API pública de src/horizontal (HorizontalTank, diagnostico) y no modifica
 el modelo ni los tests. Escribe figuras (PDF vectorial + PNG) y CSV en figs/.
 
-Caso 3 (caso nuevo, aprobado el 2026-12-09): VERSIÓN REFRIGERADA HIPOTÉTICA de un camión
+VERSIÓN REFRIGERADA HIPOTÉTICA de un camión
 cisterna de amoníaco. El camión real (CIMC NTV9400GYQL: diámetro 2330 mm, largo 12 241 mm,
 47.5 m^3 efectivos) transporta NH3 presurizado a temperatura ambiente; aquí se supone el
 mismo estanque operando refrigerado a P = 101325 Pa (T_sat = 239.8 K), isobárico con venteo.
