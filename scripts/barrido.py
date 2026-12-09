@@ -7,15 +7,18 @@ Uso (desde la raíz del repositorio):
 Solo usa la API pública de src/horizontal (HorizontalTank, diagnostico) y no modifica
 el modelo ni los tests. Escribe figuras (PDF vectorial + PNG) y CSV en figs/.
 
-Caso 3 (caso nuevo, aprobado el 2026-12-09): amoníaco refrigerado a P = 101325 Pa en un
-estanque con las dimensiones de un camión cisterna de amoníaco (CIMC NTV9400GYQL:
-d = 2.33 m, largo 12.24 m, 47.5 m^3 efectivos), modelado con tapas planas
-(V = pi R^2 L = 52.19 m^3), d_o = d_i, U = 0.2 W/m^2/K (100 mm de poliuretano, Lin et al.
+Caso 3 (caso nuevo, aprobado el 2026-12-09): VERSIÓN REFRIGERADA HIPOTÉTICA de un camión
+cisterna de amoníaco. El camión real (CIMC NTV9400GYQL: diámetro 2330 mm, largo 12 241 mm,
+47.5 m^3 efectivos) transporta NH3 presurizado a temperatura ambiente; aquí se supone el
+mismo estanque operando refrigerado a P = 101325 Pa (T_sat = 239.8 K), isobárico con venteo.
+Se modela con tapas planas, d = 2.33 m y el largo que da el volumen efectivo de la ficha,
+L = V/(pi R^2) = 11.14 m (V = 47.5 m^3), d_o = d_i, U = 0.2 W/m^2/K (100 mm de poliuretano, Lin et al.
 2023, Polish Maritime Research 30(3)), T_air = 293.15 K, eta_w = 0.97 (Huerta et al.
 2025, sección 2.1.1). T_air = 288.15 K (sur) y 303.15 K (norte) son valores ILUSTRATIVOS.
 Caso base: estanque vertical (geometría de CryoEvap) del mismo volumen y diámetro,
-H = V/(pi R^2) = L, mismo U. Variante: techo con Q_roof = U A_T (T_air - T_sat) (cota
-superior), que iguala el área de envolvente total del horizontal.
+H = V/(pi R^2) = L, mismo U, techo adiabático (convención de CryoEvap). No se usa una
+variante con calor por el techo: en tanque_horizontal.py ese Q_roof entraría completo a la
+última celda de vapor (sin la fracción eta_w hacia el líquido) y sesgaría la comparación.
 """
 import argparse
 import csv
@@ -32,10 +35,11 @@ FIGS = os.path.join(RAIZ, "figs")
 CACHE = os.path.join(RAIZ, "scripts", ".cache_barrido.pkl")
 RUTA_WANG = os.path.join(RAIZ, "data", "Data_wang_merida.xlsx")
 
-# ---- Parámetros del caso 3 (camión cisterna de amoníaco; ver docstring)
+# ---- Parámetros del caso 3 (camión cisterna de amoníaco, versión refrigerada hipotética; ver docstring)
 P_NH3 = 101325.0
-D, L = 2.33, 12.24              # m: diámetro interior y largo de la parte cilíndrica
-V_TOT = np.pi * (D / 2) ** 2 * L  # m^3, tapas planas (52.19 m^3)
+D = 2.33                        # m, diámetro interior (ficha CIMC)
+V_TOT = 47.5                    # m^3, volumen efectivo (ficha CIMC)
+L = V_TOT / (np.pi * (D / 2) ** 2)  # m, largo con tapas planas que da V_TOT (11.14 m)
 ETA_W = 0.97
 T_AIR = 293.15                  # K
 U_NH3 = 0.2                     # W/m^2/K (100 mm de PUR)
@@ -44,8 +48,8 @@ LFS = np.round(np.arange(0.1, 0.91, 0.1), 1)
 T_F = 200 * 3600.0
 H_BOR = 24                      # BOR de referencia: instante t = 24 h
 TIEMPOS_PERFIL_H = [1, 10, 50, 200]
-NOTA3 = ("Caso 3: NH₃ refrigerado a 1 atm en un estanque del tamaño de un camión cisterna "
-         "(d = 2.33 m, L = 12.24 m, tapas planas, V = 52.2 m³), U = 0.2 W/m²/K, T_air = 293.15 K, η_w = 0.97")
+NOTA3 = ("Caso 3: versión refrigerada hipotética (NH₃ a 1 atm) de un camión cisterna de amoníaco "
+         "(d = 2.33 m, L = 11.14 m, tapas planas, V = 47.5 m³), U = 0.2 W/m²/K, T_air = 293.15 K, η_w = 0.97")
 
 
 # ------------------------------------------------------------------ simulación
@@ -110,8 +114,8 @@ def construir_casos():
     casos = []
     for fl in ("Ammonia", "Nitrogen"):
         for LF in LFS:
-            for orient, techo in (("horizontal", False), ("vertical", False), ("vertical", True)):
-                tag = "H" if orient == "horizontal" else ("V" if not techo else "Vt")
+            for orient, techo in (("horizontal", False), ("vertical", False)):
+                tag = "H" if orient == "horizontal" else "V"
                 perf = TIEMPOS_PERFIL_H if (fl == "Ammonia" and orient == "horizontal") else None
                 # N2: 24 h (con la misma U recibe ~4 veces más calor y a LF = 0.1 se agotaría en < 200 h)
                 t_f = T_F if fl == "Ammonia" else 24 * 3600.0
@@ -246,35 +250,49 @@ def fig_validacion(res):
     Q_tot = 0.5 * 16.08
     bog_eb = Q_tot / h_lv * 3600                     # kg/h
     h_lv_wang = Q_tot / (w["BOG"][1][-1] / 3600)    # calor latente implícito en el BOG final de Wang
-    fig, ax = plt.subplots(2, 2, figsize=(7.6, 5.6))
+    # Números que se anotan en cada panel
+    ib = np.interp(w["BOG"][0], th, r["BOG"] * 3600)
+    m15 = w["BOG"][0] >= 15
+    dif_curva = 100 * np.mean((ib[m15] - w["BOG"][1][m15]) / w["BOG"][1][m15])
+    dif_eb = 100 * (r["BOG"][-1] * 3600 - bog_eb) / bog_eb
+    caja = dict(boxstyle="round,pad=0.3", facecolor="white", edgecolor="#bbbbbb", lw=0.6)
+    fig, ax = plt.subplots(2, 2, figsize=(7.6, 5.8))
     a = ax[0, 0]
     a.plot(th, r["BOG"] * 3600, color=AZUL, label="Modelo")
     a.plot(*w["BOG"], "o", color=NARANJA, ms=4, label="Wang y Mérida (digitalizado)")
     a.axhline(bog_eb, color=GRIS, ls="--", lw=1.0, label="Balance de energía Q/h_LV (Ec. 23 de Wang)")
     a.set_ylabel("BOG [kg/h]"); a.set_title("(a) BOG"); a.legend(loc="upper right", fontsize=6.5)
+    a.text(0.97, 0.06, "Modelo vs. curva de Wang: %+.0f %%\nModelo vs. balance de energía: %+.1f %%" % (dif_curva, dif_eb),
+           transform=a.transAxes, ha="right", va="bottom", fontsize=6.8, bbox=caja)
     a = ax[0, 1]
     a.plot(th, r["B_L"] * 3600, color=AZUL, label="Modelo")
     a.plot(w["dML"][0], -w["dML"][1], "o", color=NARANJA, ms=4, label="Wang y Mérida")
     a.axhline(bog_eb, color=GRIS, ls="--", lw=1.0, label="Balance de energía Q/h_LV")
     a.set_ylabel("Pérdida de masa líquida −dm_L/dt [kg/h]"); a.set_title("(b) Evaporación del líquido")
     a.legend(loc="lower right", fontsize=6.5)
+    a.text(0.97, 0.97, "Coincide en t = 0: modelo %.5f, Wang %.5f kg/h" % (r["B_L"][0] * 3600, -w["dML"][1][0]),
+           transform=a.transAxes, ha="right", va="top", fontsize=6.8, bbox=caja)
     a = ax[1, 0]
     a.plot(th, 100 * r["LF"], color=AZUL, label="Modelo")
     a.plot(*w["LF"], "o", color=NARANJA, ms=4, label="Wang y Mérida")
     a.set_ylabel("Llenado LF [%]"); a.set_title("(c) Llenado"); a.legend(loc="lower left")
+    a.text(0.97, 0.97, "A las 200 h: modelo %.1f %%, Wang %.1f %%" % (100 * r["LF"][-1], w["LF"][1][-1]),
+           transform=a.transAxes, ha="right", va="top", fontsize=6.8, bbox=caja)
     a = ax[1, 1]
     a.plot(th, r["Tv_avg"], color=AZUL, label="Modelo, T media del vapor")
     a.plot(th, r["T_BOG"], color=AZUL, ls="--", lw=1.2, label="Modelo, T del vapor en el techo")
     a.plot(*w["T"], "o", color=NARANJA, ms=4, label="Wang y Mérida, T vapor")
     a.set_ylabel("Temperatura del vapor [K]"); a.set_title("(d) Temperatura del vapor")
-    a.legend(loc="lower right", fontsize=7)
+    a.legend(loc="lower right", fontsize=6.5)
+    a.text(0.97, 0.62, "A las 200 h: modelo %.2f K (media),\n%.2f K (techo); Wang %.2f K" % (
+        r["Tv_avg"][-1], r["T_BOG"][-1], w["T"][1][-1]), transform=a.transAxes, ha="right", va="top", fontsize=6.8, bbox=caja)
     for a in ax.ravel():
         a.set_xlabel("Tiempo [h]"); a.set_xlim(0, 200)
     ax[0, 0].set_ylim(0, 0.2); ax[0, 1].set_ylim(0, 0.2)   # misma escala (a) y (b)
-    fig.suptitle("Validación con HIDRÓGENO (caso 2, horizontal, LF₀ = 0.30, 0.5 W/m², η_w = 0.97)", fontsize=9.5)
+    fig.suptitle("Verificación por balance de energía con HIDRÓGENO frente a Wang y Mérida (2024)\n"
+                 "(caso 2, horizontal, LF₀ = 0.30, 0.5 W/m², η_w = 0.97)", fontsize=9.5)
     fig.tight_layout()
-    ib = np.interp(w["BOG"][0], th, r["BOG"] * 3600)
-    guardar(fig, "fig02_validacion_caso2_h2",
+    guardar(fig, "fig02_verificacion_balance_energia_h2",
             "caso 2 hidrogeno: modelo (cada 600 s) y puntos digitalizados Wang y Merida (hojas 12e, 12d, 12b, 12a)",
             dict(t_modelo_h=th, BOG_modelo_kgh=r["BOG"] * 3600, perdida_liquido_modelo_kgh=r["B_L"] * 3600,
                  LF_modelo_pct=100 * r["LF"], Tv_avg_modelo_K=r["Tv_avg"], T_techo_modelo_K=r["T_BOG"],
@@ -303,65 +321,77 @@ def serie_bor(res, fl, tag, t_h=H_BOR):
 
 
 def fig_barrido(res):
-    """Figura principal: BOR del caso nuevo (horizontal) frente al caso base (vertical)."""
+    """Figura principal: BOR del caso nuevo (horizontal) frente al caso base (vertical, techo adiabático)."""
     import matplotlib.pyplot as plt
-    bh, bv, bvt = (serie_bor(res, "Ammonia", t) for t in ("H", "V", "Vt"))
-    b200 = {t: serie_bor(res, "Ammonia", t, 200) for t in ("H", "V", "Vt")}
+    bh, bv = (serie_bor(res, "Ammonia", t) for t in ("H", "V"))
+    b200 = {t: serie_bor(res, "Ammonia", t, 200) for t in ("H", "V")}
     dif_v = 100 * (bh - bv) / bv
-    dif_vt = 100 * (bh - bvt) / bvt
     fig, ax = plt.subplots(1, 2, figsize=(7.8, 3.5))
     a = ax[0]
     a.plot(LFS, bh, "o-", color=AZUL, label="Caso nuevo: horizontal")
-    a.plot(LFS, bv, "s--", color=NARANJA, label="Caso base: vertical, techo adiabático")
-    a.plot(LFS, bvt, "^:", color=AQUA, label="Caso base: vertical, con calor por el techo")
+    a.plot(LFS, bv, "s--", color=NARANJA, label="Caso base: vertical (CryoEvap, techo adiabático)")
     a.set_xlabel("Llenado inicial LF [-]"); a.set_ylabel("BOR a t = 24 h [%/día]")
     a.set_title("(a) Tasa de evaporación (BOR) del amoníaco"); a.legend(loc="upper right", fontsize=7)
     a = ax[1]
-    a.plot(LFS, dif_v, "s--", color=NARANJA, label="vs. vertical, techo adiabático")
-    a.plot(LFS, dif_vt, "^:", color=AQUA, label="vs. vertical, con calor por el techo")
+    a.plot(LFS, dif_v, "o-", color=AZUL)
+    for x, y in zip(LFS, dif_v):
+        a.annotate("%.1f" % y, (x, y), textcoords="offset points", xytext=(0, 6), ha="center", fontsize=7)
     a.axhline(0, color=GRIS, lw=0.8)
-    a.set_xlabel("Llenado inicial LF [-]"); a.set_ylabel("Diferencia relativa de BOR [%]")
-    a.set_title("(b) BOR horizontal respecto del vertical"); a.legend(loc="upper right", fontsize=7)
-    a.set_ylim(0, 1.25 * max(dif_v.max(), dif_vt.max()))
+    a.set_xlabel("Llenado inicial LF [-]"); a.set_ylabel("(BOR_H − BOR_V) / BOR_V [%]")
+    a.set_title("(b) Diferencia relativa horizontal vs. vertical")
+    a.set_ylim(0, 1.25 * dif_v.max())
     fig.suptitle("Estanque horizontal frente a vertical del mismo volumen (%.1f m³), diámetro (%.2f m) y aislación "
                  "(U = %.1f W/m²/K)" % (V_TOT, D, res["_U0"]), fontsize=9.5)
     fig.tight_layout()
     guardar(fig, "fig03_bor_vs_lf_nh3",
-            "BOR [%/dia] = BOG/m_L a t=24 h y a t=200 h; NH3; H horizontal (caso nuevo), V vertical techo adiabatico y "
-            "Vt vertical con Q_roof (caso base); dif = 100 (H - V)/V",
-            dict(LF=LFS, BOR24_horiz=bh, BOR24_vert=bv, BOR24_vert_techo=bvt,
-                 BOR200_horiz=b200["H"], BOR200_vert=b200["V"], BOR200_vert_techo=b200["Vt"],
-                 dif_rel_H_V_pct=dif_v, dif_rel_H_Vt_pct=dif_vt),
-            nota=NOTA3 + ". Vertical: misma d, H = V/(πR²) = %.2f m. BOR = 100·BOG·86400/m_L." % L)
-    return dict(bh=bh, bv=bv, bvt=bvt, b200=b200)
+            "BOR [%/dia] = BOG/m_L a t=24 h y a t=200 h; NH3; H horizontal (caso nuevo), V vertical techo adiabatico "
+            "(caso base); dif = 100 (H - V)/V",
+            dict(LF=LFS, BOR24_horiz=bh, BOR24_vert=bv, BOR200_horiz=b200["H"], BOR200_vert=b200["V"],
+                 dif_rel_H_V_pct=dif_v),
+            nota=NOTA3 + ". Vertical: misma d, H = V/(πR²) = %.2f m, techo adiabático. BOR = 100·BOG·86400/m_L." % L)
+    return dict(bh=bh, bv=bv, b200=b200)
 
 
 def tabla_diferencias(res):
-    """Tabla caso base (vertical) vs caso nuevo (horizontal) a t = 24 h: BOR, calores y diferencias relativas."""
+    """Tabla caso base (vertical) vs caso nuevo (horizontal) a t = 24 h.
+
+    Descompone la diferencia de BOR (mismo LF y volumen, luego misma m_L) en dos factores:
+        BOR_H / BOR_V = (Q_in,H / Q_in,V) * (BOR_por_W_H / BOR_por_W_V)
+    - Q_in,H / Q_in,V: calor extra que entra al horizontal (más área activa: el vertical tiene
+      techo adiabático). La razón de áreas activas es A_H / A_V = (2 pi R L + 2 pi R^2)/(2 pi R L + pi R^2).
+    - BOR_por_W: BOR por cada watt que entra; su diferencia mide el efecto de DÓNDE entra el calor
+      (pared mojada y Q_wi hacia el líquido frente a calor que se queda sobrecalentando el vapor).
+    """
     from horizontal.geometria import GeometriaHorizontal
     gh = GeometriaHorizontal(D, D, L)
+    R = D / 2
+    A_H = 2 * np.pi * R * L + 2 * np.pi * R ** 2
+    A_V = 2 * np.pi * R * L + np.pi * R ** 2          # manto + fondo (techo adiabático), H = L
     filas = []
     for LF in LFS:
         fila = {"LF": LF}
-        for tag in ("H", "V", "Vt"):
+        for tag in ("H", "V"):
             r = res[("barrido", "Ammonia", tag, float(LF))]
             i = H_BOR
             fila.update({"BOR_%s" % tag: bor(r), "BOG_%s_kg_h" % tag: r["BOG"][i] * 3600,
                          "Q_in_%s_W" % tag: r["Q_in"][i], "Q_L_%s_W" % tag: r["Q_L"][i],
                          "Q_V_%s_W" % tag: r["Q_V"][i], "Q_VL_%s_W" % tag: r["Q_VL"][i],
                          "Tv_avg_%s_K" % tag: r["Tv_avg"][i], "T_techo_%s_K" % tag: r["T_BOG"][i]})
+            fila["BOR_por_kW_%s" % tag] = 1000 * fila["BOR_%s" % tag] / fila["Q_in_%s_W" % tag]
         h0 = gh.h_desde_V(LF * V_TOT)
         fila["A_interfase_H_m2"] = gh.A(h0)
         fila["A_interfase_V_m2"] = np.pi * D ** 2 / 4
-        fila["dif_BOR_H_V_pct"] = 100 * (fila["BOR_H"] - fila["BOR_V"]) / fila["BOR_V"]
-        fila["dif_BOR_H_Vt_pct"] = 100 * (fila["BOR_H"] - fila["BOR_Vt"]) / fila["BOR_Vt"]
-        fila["dif_Qin_H_V_pct"] = 100 * (fila["Q_in_H_W"] - fila["Q_in_V_W"]) / fila["Q_in_V_W"]
+        fila["dif_area_activa_pct"] = 100 * (A_H / A_V - 1)
+        fila["dif_Qin_pct"] = 100 * (fila["Q_in_H_W"] / fila["Q_in_V_W"] - 1)
+        fila["dif_BOR_por_W_pct"] = 100 * (fila["BOR_por_kW_H"] / fila["BOR_por_kW_V"] - 1)
+        fila["dif_BOR_pct"] = 100 * (fila["BOR_H"] / fila["BOR_V"] - 1)
         filas.append(fila)
     with open(os.path.join(FIGS, "tabla_diferencias_base_vs_nuevo.csv"), "w", newline="") as f:
         w = csv.writer(f)
-        w.writerow(["# NH3 a t = 24 h. H = horizontal (caso nuevo); V = vertical techo adiabatico y Vt = vertical con "
-                    "calor por el techo (caso base). Q_in = calor total que entra; Q_L al liquido por la pared mojada; "
-                    "Q_V por la pared seca (eta_w va al liquido); Q_VL del vapor al liquido. BOR en %/dia."])
+        w.writerow(["# NH3 a t = 24 h. H = horizontal (caso nuevo); V = vertical con techo adiabatico (caso base). "
+                    "Q_in = calor total que entra; Q_L al liquido por la pared mojada; Q_V por la pared seca (eta_w va "
+                    "al liquido); Q_VL del vapor al liquido. BOR en %/dia; BOR_por_kW = BOR/Q_in. "
+                    "(1 + dif_BOR) = (1 + dif_Qin) (1 + dif_BOR_por_W): calor extra por area vs. donde entra el calor."])
         w.writerow(list(filas[0]))
         for fi in filas:
             w.writerow(["%.6g" % v for v in fi.values()])
@@ -456,17 +486,16 @@ def fig_sensibilidad(res):
 
 def fig_fluidos(res):
     import matplotlib.pyplot as plt
-    b = {(fl, t): serie_bor(res, fl, t) for fl in ("Ammonia", "Nitrogen") for t in ("H", "V", "Vt")}
+    b = {(fl, t): serie_bor(res, fl, t) for fl in ("Ammonia", "Nitrogen") for t in ("H", "V")}
     g = {(fl, t): np.array([res[("barrido", fl, t, float(LF))]["BOG"][H_BOR] * 3600 for LF in LFS])
-         for fl in ("Ammonia", "Nitrogen") for t in ("H", "V", "Vt")}
+         for fl in ("Ammonia", "Nitrogen") for t in ("H", "V")}
     fig, ax = plt.subplots(1, 3, figsize=(8.6, 3.4))
     for fl, c, nom in (("Ammonia", AZUL, "NH₃"), ("Nitrogen", NARANJA, "N₂")):
         ax[0].plot(LFS, b[(fl, "H")], "o-", color=c, label=nom + " horizontal")
         ax[0].plot(LFS, b[(fl, "V")], "s--", color=c, lw=1.2, ms=3.5, label=nom + " vertical")
         ax[1].plot(LFS, g[(fl, "H")], "o-", color=c, label=nom + " horizontal")
         ax[1].plot(LFS, g[(fl, "V")], "s--", color=c, lw=1.2, ms=3.5, label=nom + " vertical")
-        ax[2].plot(LFS, b[(fl, "H")] / b[(fl, "V")], "o-", color=c, label=nom + " / techo adiabático")
-        ax[2].plot(LFS, b[(fl, "H")] / b[(fl, "Vt")], "^:", color=c, label=nom + " / con techo")
+        ax[2].plot(LFS, b[(fl, "H")] / b[(fl, "V")], "o-", color=c, label=nom)
     ax[0].set_yscale("log"); ax[1].set_yscale("log")
     ax[0].set_ylabel("BOR a t = 24 h [%/día]"); ax[0].set_title("(a) BOR")
     ax[1].set_ylabel("BOG a t = 24 h [kg/h]"); ax[1].set_title("(b) BOG")
@@ -482,7 +511,7 @@ def fig_fluidos(res):
         cols["BOR24_%s_%s" % (fl, t)] = y
     for (fl, t), y in g.items():
         cols["BOG24_kgh_%s_%s" % (fl, t)] = y
-    guardar(fig, "fig07_comparacion_n2_nh3", "BOR [%/dia] y BOG [kg/h] a 24 h; H horizontal, V vertical techo adiabatico, Vt vertical con techo",
+    guardar(fig, "fig07_comparacion_n2_nh3", "BOR [%/dia] y BOG [kg/h] a 24 h; H horizontal, V vertical techo adiabatico",
             cols, nota=NOTA3 + ". Misma U absoluta (misma aislación): el N₂ recibe ~4 veces más calor por su mayor ΔT. "
                        "No hay validación propia con N₂ horizontal (solo regresión vertical, caso 1).")
     return b, g
@@ -534,8 +563,8 @@ def main():
     # Salida de texto con los números clave
     np.set_printoptions(precision=4, linewidth=150)
     print("LF     ", LFS)
-    print("BOR24 H ", sw["bh"]); print("BOR24 V ", sw["bv"]); print("BOR24 Vt", sw["bvt"])
-    print("H/V    ", sw["bh"] / sw["bv"]); print("H/Vt   ", sw["bh"] / sw["bvt"])
+    print("BOR24 H ", sw["bh"]); print("BOR24 V ", sw["bv"])
+    print("H/V    ", sw["bh"] / sw["bv"])
     print("validacion:", val)
     for k, v in rel.items():
         print("sens", k, np.round(v, 3))

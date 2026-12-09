@@ -17,11 +17,11 @@ RUTA_WANG = os.path.join(RAIZ, "data", "Data_wang_merida.xlsx")
 # Caso 2 (Wang y Mérida): geometría y condiciones
 CASO2 = dict(P=101300.0, V=4.89, d=1.676, L=2.217, LF=0.30, q=0.5, eta_w=0.97,
              T_air=293.15, t_f=200 * 3600.0)
-# Caso 3 (aprobado el 2026-12-09): camión cisterna de amoníaco, d = 2.33 m, L = 12.24 m,
-# tapas planas, U = 0.2 W/m^2/K. 'q' es el flujo equivalente q = U (T_air - T_sat), de modo
+# Caso 3 (aprobado el 2026-12-09): versión refrigerada hipotética de un camión cisterna de
+# amoníaco, d = 2.33 m, V = 47.5 m^3 (ficha CIMC), tapas planas -> L = 11.14 m, U = 0.2 W/m^2/K. 'q' es el flujo equivalente q = U (T_air - T_sat), de modo
 # que crear_horizontal(q=...) reproduce U = 0.2 exacto.
 _T_SAT_NH3 = CP.PropsSI("T", "P", 101325.0, "Q", 0, "Ammonia")
-CASO3 = dict(P=101325.0, V=np.pi * (2.33 / 2) ** 2 * 12.24, d=2.33, L=12.24, LF=0.30, U=0.2,
+CASO3 = dict(P=101325.0, V=47.5, d=2.33, L=47.5 / (np.pi * (2.33 / 2) ** 2), LF=0.30, U=0.2,
              q=0.2 * (293.15 - _T_SAT_NH3), eta_w=0.97, T_air=293.15)
 # Nitrógeno: estanque pequeño del caso 2 (el camión con N2 vaciaría el líquido en pocas horas
 # a LF bajo); U equivalente a 0.5 W/m^2 con amoníaco.
