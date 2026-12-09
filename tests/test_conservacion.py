@@ -1,4 +1,4 @@
-"""test_conservacion_masa y test_conservacion_energia (criterio AGENTS.md: error < 1 %).
+"""test_conservacion_masa y test_conservacion_energia (criterio ia/AGENTS.md: error < 1 %).
 
 Cada test hace dos comprobaciones: (a) el error que informa el modelo
 (data['error_masa'], data['error_energia']) y (b) una verificación independiente

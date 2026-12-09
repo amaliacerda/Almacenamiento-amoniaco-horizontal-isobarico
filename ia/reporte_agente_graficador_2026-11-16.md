@@ -1,3 +1,5 @@
+> **Archivo histórico (generado por IA el 2026-11-16 con el caso 3 provisional).** No es parte del texto del informe; los números vigentes están en `figs/`.
+
 # Reporte del Proyecto 12: evaporación isobárica en estanques cilíndricos horizontales
 
 Autor de las figuras y del reporte: subagente graficador. Fecha: 2026-11-16.

@@ -59,9 +59,10 @@ t = 200 h. Datos: data/Data_wang_merida.xlsx (hojas 12a_T, 12b_LF, 12c_mL,
 12d_dMLdt, 12e_BOG). Son curvas digitalizadas.
 
 ### Caso 3: aplicación (amoníaco, estanque horizontal)
-Amoníaco, P = 101325 Pa (refrigerado, isobárico con venteo).
-Dimensiones, U y T_air: POR DEFINIR con Amalia y el profesor.
-Mientras tanto, para pruebas: mismas d_i, L y U equivalente del caso 2.
+Amoníaco, P = 101325 Pa (refrigerado, isobárico con venteo). Aprobado por Amalia el 2026-12-09:
+dimensiones de un camión cisterna de amoníaco (CIMC NTV9400GYQL): d_i = d_o = 2.33 m,
+L = 12.24 m, tapas planas (V = 52.19 m^3); U = 0.2 W/m^2/K (100 mm de PUR, Lin et al. 2023);
+T_air = 293.15 K; eta_w = 0.97 (Huerta et al. 2025, sec. 2.1.1).
 
 ## Fluidos
 - Hidrógeno: solo caso 2 (validación).
@@ -114,3 +115,10 @@ Mientras tanto, para pruebas: mismas d_i, L y U equivalente del caso 2.
   Con eta_w = 0 el BOG difiere ~20 % por diferencias de modelo de CryoEvap (v_z con rho_sat, término de grilla, Q_wi con
   Tv_avg, BOG por diferencias finitas). El modelo nuevo es más consistente. docs/ecuaciones.md §3 y §6 deben actualizarse
   (forma conservativa con G(z)) con aprobación de Amalia.
+- 2026-12-09. (Aprobado por Amalia) Caso 3 definitivo: camión cisterna de amoníaco (ver arriba).
+- 2026-12-09. (Aprobado por Amalia) Caso 2: el BOG de Wang y Mérida (~0,084 kg/h) supera en ~30 % el máximo
+  que permite el balance de energía con sus datos de entrada (q'' S = 0,5 x 16,08 = 8,04 W; h_LV = 448,7 kJ/kg,
+  CoolProp -> 0,0645 kg/h; su Ec. 23). El test compara ahora con esa Ec. 23 (10 %) y el Q_in con q'' S (1 %);
+  la diferencia con la curva digitalizada (~26 %) queda documentada (fig. 2 y test_wang_merida_referencia_inconsistente).
+- 2026-12-09. (Aprobado por Amalia) docs/ecuaciones.md actualizado a la forma conservativa con G(z); reporte y agentes
+  movidos a ia/; comparación con el vertical con ambas convenciones de techo; esquema físico nuevo (fig. 0) con IA.

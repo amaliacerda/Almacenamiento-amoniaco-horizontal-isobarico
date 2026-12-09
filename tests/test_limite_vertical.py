@@ -1,12 +1,12 @@
 """test_limite_vertical: el modelo nuevo en modo vertical reproduce CryoEvap original.
 
-Caso 1 de AGENTS.md (notebook LN2_small): nitrógeno, P = 1e5 Pa, d_i = 0.201 m,
+Caso 1 de ia/AGENTS.md (notebook LN2_small): nitrógeno, P = 1e5 Pa, d_i = 0.201 m,
 d_o = 0.204 m, V = 6.75e-3 m^3, LF = 0.278, U_L = U_V = 0.026, T_air = 298.15 K,
 eta_w = 0.963, dz = 0.005 m, t = 2 tau, registro cada 60 s. Ambos modelos usan la
 misma malla (caras linspace(0, 1, n_z)). La corrida de CryoEvap (RK45) tarda ~30 s
 y se hace una sola vez (fixture de módulo).
 
-Tolerancia: 1 % (AGENTS.md) en BOG y Tv_avg. El BOG en t = 0 de CryoEvap sale de una
+Tolerancia: 1 % (ia/AGENTS.md) en BOG y Tv_avg. El BOG en t = 0 de CryoEvap sale de una
 reconstrucción por diferencias finitas con salto inicial artificial (3.82e-6 frente a
 4.08e-6 kg/s del valor analítico); por eso la serie temporal se compara desde el
 primer registro (t = 60 s), y el valor final se compara por separado.
