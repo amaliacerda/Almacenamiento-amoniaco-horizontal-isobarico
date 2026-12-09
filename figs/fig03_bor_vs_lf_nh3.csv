@@ -1,4 +1,3 @@
-"# BOR [%/dia] = BOG/m_L a t=24 h y a t=200 h; NH3; H horizontal (caso nuevo), V vertical techo adiabatico (caso base); dif = 100 (H - V)/V"
 LF,BOR24_horiz,BOR24_vert,BOR200_horiz,BOR200_vert,dif_rel_H_V_pct
 0.1,1.6998492,1.5331513,1.9215978,1.7138916,10.872894
 0.2,0.86103828,0.78807,0.91463057,0.83244045,9.2591119

@@ -31,6 +31,8 @@ from multiprocessing import Pool
 import numpy as np
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from descripciones import registrar  # noqa: E402
 FIGS = os.path.join(RAIZ, "figs")
 CACHE = os.path.join(RAIZ, "scripts", ".cache_barrido.pkl")
 RUTA_WANG = os.path.join(RAIZ, "data", "Data_wang_merida.xlsx")
@@ -175,9 +177,9 @@ def guardar(fig, nombre, cabecera, columnas, nota=None):
     for ext in ("pdf", "png"):
         fig.savefig(os.path.join(FIGS, nombre + "." + ext), dpi=200)
     n = max(len(v) for v in columnas.values())
+    registrar(FIGS, nombre + ".csv", cabecera)  # descripción en figs/LEEME_CSV.md, no en el CSV
     with open(os.path.join(FIGS, nombre + ".csv"), "w", newline="") as f:
         w = csv.writer(f)
-        w.writerow(["# " + cabecera])
         w.writerow(list(columnas))
         for i in range(n):
             w.writerow(["%.8g" % v[i] if i < len(v) and v[i] == v[i] else "" for v in columnas.values()])
@@ -386,12 +388,13 @@ def tabla_diferencias(res):
         fila["dif_BOR_por_W_pct"] = 100 * (fila["BOR_por_kW_H"] / fila["BOR_por_kW_V"] - 1)
         fila["dif_BOR_pct"] = 100 * (fila["BOR_H"] / fila["BOR_V"] - 1)
         filas.append(fila)
+    registrar(FIGS, "tabla_diferencias_base_vs_nuevo.csv",
+              "NH3 a t = 24 h. H = horizontal (caso nuevo); V = vertical con techo adiabatico (caso base). "
+              "Q_in = calor total que entra; Q_L al liquido por la pared mojada; Q_V por la pared seca (eta_w va "
+              "al liquido); Q_VL del vapor al liquido. BOR en %/dia; BOR_por_kW = BOR/Q_in. "
+              "(1 + dif_BOR) = (1 + dif_Qin) (1 + dif_BOR_por_W): calor extra por area vs. donde entra el calor.")
     with open(os.path.join(FIGS, "tabla_diferencias_base_vs_nuevo.csv"), "w", newline="") as f:
         w = csv.writer(f)
-        w.writerow(["# NH3 a t = 24 h. H = horizontal (caso nuevo); V = vertical con techo adiabatico (caso base). "
-                    "Q_in = calor total que entra; Q_L al liquido por la pared mojada; Q_V por la pared seca (eta_w va "
-                    "al liquido); Q_VL del vapor al liquido. BOR en %/dia; BOR_por_kW = BOR/Q_in. "
-                    "(1 + dif_BOR) = (1 + dif_Qin) (1 + dif_BOR_por_W): calor extra por area vs. donde entra el calor."])
         w.writerow(list(filas[0]))
         for fi in filas:
             w.writerow(["%.6g" % v for v in fi.values()])

@@ -22,7 +22,7 @@ Con conda: `conda env create -f environment.yml && conda activate cryosoft-horiz
 ### Cómo ejecutar cada caso y reproducir cada figura
 
 Todos los comandos se corren desde la raíz del repositorio. Las figuras se guardan en `figs/`
-como PDF (vectorial), PNG (200 dpi) y CSV con los datos graficados.
+como PDF (vectorial), PNG (200 dpi) y CSV con los datos graficados (qué contiene cada CSV: `figs/LEEME_CSV.md`).
 
 | Qué | Comando | Salida | Tiempo aprox. |
 |---|---|---|---|
