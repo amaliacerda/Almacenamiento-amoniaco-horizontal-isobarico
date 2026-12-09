@@ -51,7 +51,7 @@ Para la masa, la figura muestra la evaporación $\dot B_L$ en la interfase, el f
 
 El recuadro ampliado muestra el volumen de control de una celda $j$ del vapor, entre las caras $z_{j-1/2}$ y $z_{j+1/2}$. Por la cara inferior entran el flujo másico $G_{j-1/2}$, con su entalpía, y el flujo de calor por conducción. Por la cara superior salen los mismos flujos. Por la pared lateral entra el aporte $(1-\eta_w)U_V P_j (T_{air}-T_j)$.
 
-**Declaración de uso de IA:** La figura se generó con el script `scripts/esquema.py`, que se escribió con ayuda de IA generativa (Claude). El contenido físico, la nomenclatura y la revisión final son responsabilidad del autor.
+**Declaración de uso de IA:** La figura se generó con el script `scripts/esquema.py`, que se escribió con ayuda de IA generativa (Claude). El contenido físico, la nomenclatura y la revisión final son responsabilidad de la autora.
 
 ## 3. Modelo matemático
 
